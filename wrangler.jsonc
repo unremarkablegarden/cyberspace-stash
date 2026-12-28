@@ -1,0 +1,7 @@
+{
+  "name": "cyberspace-stash",
+  "compatibility_date": "2025-10-01",
+  "routes": [{ "pattern": "stash.cyberspace.online", "custom_domain": true }],
+  "workers_dev": false,
+  "assets": { "directory": "./public" }
+}
