@@ -14,12 +14,12 @@ The app is a single HTML file with no build step, no backend and no runtime depe
 - **Places:** nest racks, drawers and bins. Typing `Rack A / A3` creates any part that does not exist.
 - **Tags:** print QR tags for items and places as a PDF. Layouts: plain A4, L7160 (A4), 5160 (US Letter), and 62 × 29 mm and 40 × 30 mm label printers.
 - **Scanning:** use the camera, a photo, a typed code, or a USB or Bluetooth barcode reader. In "Put away" mode, scan several items and then a bin to move them all there.
-- **Data:** JSON backup and restore, CSV export, and a log of stock changes and moves.
+- **Data:** full JSON backup and restore (items, places, log and preferences), CSV export, and a log of stock changes and moves.
 - **Themes:** dark, light, VT320, C64 and LCD.
 
 ## Data storage
 
-Data is kept in the browser's `localStorage`, under `stash.v1` (inventory) and `stash.ui` (preferences). Nothing is sent to a server, and nothing syncs between browsers or devices. Clearing site data deletes the inventory, so save a backup from Set-up regularly.
+Data is kept in the browser's `localStorage`, under `stash.v1` (inventory) and `stash.ui` (preferences). Nothing is sent to a server, and nothing syncs between browsers or devices. Clearing site data deletes the inventory, so save a backup from Set-up regularly. Restoring a backup replaces the current inventory, and the preferences if the file contains them.
 
 When the page runs as a Claude artifact with a database, it uses that shared store instead, and everyone with access sees the same inventory.
 
@@ -53,6 +53,10 @@ Edit `public/index.html`, then serve it locally:
 ```bash
 npx wrangler dev
 ```
+
+## Versioning
+
+Changes are listed in [CHANGELOG.md](CHANGELOG.md). For a release, update `VERSION` in `public/index.html` and add a changelog entry. The version is shown at the bottom of Set-up and written to each backup.
 
 ## Deployment
 
